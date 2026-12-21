@@ -106,7 +106,7 @@ static void gspHardwareInit(void)
 	gspWriteGxReg(0x0534, 0x4F);
 	gspWriteGxReg(0x0538, 0x50);
 	gspWriteGxReg(0x053C, 0x52);
-	gspWriteGxReg(0x0540, (0x198 << 16) | 0x194);
+	gspWriteGxReg(0x0540, (0x197 << 16) | 0x193);
 	gspWriteGxReg(0x0544, 0);
 	gspWriteGxReg(0x0548, 0x11);
 
