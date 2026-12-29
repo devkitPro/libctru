@@ -58,15 +58,17 @@ Result ACT_Initialize(u32 sdkVersion, u32 sharedMemSize, Handle sharedMem)
 	return (Result)cmdbuf[1];
 }
 
-Result ACT_ResultToErrorCode(Result code)
+Result ACT_ResultToErrorCode(u32 *errorCode, Result res)
 {
 	Result ret = 0;
 	u32 *cmdbuf = getThreadCommandBuffer();
 
 	cmdbuf[0] = IPC_MakeHeader(0x2,1,0); // 0x20040
-	cmdbuf[1] = (u32)code;
+	cmdbuf[1] = (u32)res;
 
 	if (R_FAILED(ret = svcSendSyncRequest(actHandle))) return ret;
+
+	*errorCode = cmdbuf[2];
 
 	return (Result)cmdbuf[1];
 }
