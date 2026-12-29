@@ -345,10 +345,11 @@ Handle *actGetSessionHandle(void);
 Result ACT_Initialize(u32 sdkVersion, u32 sharedMemSize, Handle sharedMem);
 
 /**
- * @brief Returns a support error code (XXX-YYYY) for the given ACT result code.
- * @param code The result code to convert.
+ * @brief Gets a support error code (XXX-YYYY) for the given ACT result code.
+ * @param errorCode Pointer to write the support error code to.
+ * @param res The result code to convert.
  */
-Result ACT_ResultToErrorCode(Result code);
+Result ACT_ResultToErrorCode(u32 *errorCode, Result res);
 
 /**
  * @brief Gets the result of the last internal operation.
